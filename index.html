@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siddh Traders — Paint Shop, Goa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red:    #e63329;
+      --yellow: #f5c400;
+      --teal:   #00a896;
+      --navy:   #0d1b2a;
+      --cream:  #fdf6ec;
+      --orange: #f27820;
+      --wa:     #25D366;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--navy);
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      background: var(--navy);
+    }
+
+    nav .inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      color: var(--yellow);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .nav-logo span { color: var(--red); }
+    .nav-logo small {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      margin-top: -2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--yellow); }
+
+    .nav-wa {
+      background: var(--wa);
+      color: #fff !important;
+      padding: 8px 18px;
+      border-radius: 2px;
+      display: flex !important;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav-wa:hover { opacity: 0.88; }
+
+    .wa-icon { width: 16px; height: 16px; fill: #fff; flex-shrink: 0; }
+
+    /* ── HERO ── */
+    #hero {
+      margin-top: 64px;
+      background: var(--navy);
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      padding: 80px 48px 80px 64px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(58px, 6.5vw, 100px);
+      line-height: 0.95;
+      color: #fff;
+      margin-bottom: 28px;
+    }
+
+    .hero-title .accent  { color: var(--red); }
+    .hero-title .accent2 { color: var(--yellow); }
+
+    .hero-sub {
+      color: rgba(255,255,255,0.65);
+      font-size: 14px;
+      line-height: 1.8;
+      max-width: 380px;
+      margin-bottom: 40px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-maps {
+      background: var(--teal);
+      color: #fff;
+      padding: 14px 28px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-maps:hover { opacity: 0.88; transform: translateY(-2px); }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #fff;
+      padding: 14px 28px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-wa:hover { opacity: 0.88; transform: translateY(-2px); }
+    .btn-wa .wa-icon { width: 18px; height: 18px; }
+
+    /* Hero blobs */
+    .hero-right { position: relative; overflow: hidden; }
+    .paint-splash { position: absolute; }
+
+    .splash-1 {
+      width: 360px; height: 360px;
+      background: var(--red);
+      top: -70px; right: -70px;
+      border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+      animation: morph 6s ease-in-out infinite alternate;
+    }
+
+    .splash-2 {
+      width: 280px; height: 280px;
+      background: var(--yellow);
+      bottom: 30px; right: 70px;
+      border-radius: 40% 60% 45% 55% / 60% 40% 55% 45%;
+      animation: morph 7s ease-in-out infinite alternate-reverse;
+    }
+
+    .splash-3 {
+      width: 200px; height: 200px;
+      background: var(--teal);
+      top: 210px; right: 10px;
+      border-radius: 55% 45% 60% 40% / 45% 55% 40% 60%;
+      animation: morph 5s ease-in-out infinite alternate;
+    }
+
+    .splash-4 {
+      width: 110px; height: 110px;
+      background: var(--orange);
+      top: 90px; right: 290px;
+      border-radius: 50%;
+      animation: floatUp 4s ease-in-out infinite;
+    }
+
+    @keyframes morph {
+      from { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
+      to   { border-radius: 40% 60% 45% 55% / 60% 40% 55% 45%; }
+    }
+
+    @keyframes floatUp {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-20px); }
+    }
+
+    .hero-stat {
+      position: absolute;
+      bottom: 48px; left: 40px;
+      z-index: 10;
+    }
+
+    .hero-stat .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 64px;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .hero-stat .lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--yellow);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 11px 0;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      animation: ticker 20s linear infinite;
+    }
+
+    .ticker-track span {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 19px;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin-right: 56px;
+    }
+
+    .ticker-track span::before { content: '✦ '; color: var(--red); }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 88px 0; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.05;
+      margin-bottom: 44px;
+    }
+
+    /* ── BRANDS ── */
+    #brands { background: #fff; }
+
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .brand-card {
+      border: 2px solid #ece7e0;
+      border-radius: 10px;
+      padding: 32px 20px 24px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .brand-card:hover {
+      border-color: var(--red);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(230,51,41,0.12);
+    }
+
+    /* Real logo container */
+    .brand-logo-wrap {
+      width: 160px;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      padding: 12px 16px;
+      border: 1px solid #f0ebe3;
+    }
+
+    .brand-logo-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-name {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      color: #888;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── PRODUCTS ── */
+    #products { background: var(--cream); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: default;
+    }
+
+    .card-thumb {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+      transition: transform 0.4s;
+    }
+
+    .product-card:hover .card-thumb { transform: scale(1.05); }
+
+    .ct-1 { background: linear-gradient(135deg, #e63329, #f27820); }
+    .ct-2 { background: linear-gradient(135deg, #00a896, #00c4b4); }
+    .ct-3 { background: linear-gradient(135deg, #f5c400, #ff9800); }
+    .ct-4 { background: linear-gradient(135deg, #0d1b2a, #1a3a5c); }
+    .ct-5 { background: linear-gradient(135deg, #8b2fc9, #c94fa0); }
+    .ct-6 { background: linear-gradient(135deg, #2d9e4f, #6dc55e); }
+
+    .card-body { padding: 18px 22px; background: #fff; }
+    .card-name  { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+    .card-desc  { font-size: 12px; color: #777; line-height: 1.6; }
+
+    /* ── WHY US ── */
+    #why { background: var(--navy); }
+    #why .section-title { color: #fff; }
+    #why .section-label { color: var(--yellow); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .why-card {
+      background: var(--navy);
+      padding: 36px 26px;
+      transition: background 0.3s;
+    }
+
+    .why-card:hover { background: #162a3d; }
+
+    .why-icon  { font-size: 38px; margin-bottom: 18px; }
+    .why-title { font-weight: 600; font-size: 16px; color: #fff; margin-bottom: 8px; }
+    .why-text  { font-size: 12px; color: rgba(255,255,255,0.48); line-height: 1.7; }
+
+    /* ── CONTACT ── */
+    #contact { background: #fff; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contact-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1.05;
+      margin-bottom: 20px;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 18px; margin-top: 12px; }
+
+    .contact-item { display: flex; align-items: flex-start; gap: 14px; }
+
+    .ci-icon {
+      width: 44px; height: 44px;
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .ci-red    { background: var(--red); }
+    .ci-navy   { background: var(--navy); }
+    .ci-wa     { background: var(--wa); }
+    .ci-yellow { background: var(--yellow); }
+
+    .ci-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 3px;
+    }
+
+    .ci-val { font-size: 15px; font-weight: 600; color: var(--navy); }
+    .ci-val a { color: var(--navy); text-decoration: none; transition: color 0.2s; }
+    .ci-val a:hover { color: var(--red); }
+
+    /* Map */
+    .map-wrap {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 360px;
+      border: none;
+      display: block;
+    }
+
+    .map-btn {
+      display: block;
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 14px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .map-btn:hover { background: var(--red); }
+
+    /* ── FLOATING WA ── */
+    .wa-float {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      z-index: 999;
+      background: var(--wa);
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.6); }
+    .wa-float svg { width: 30px; height: 30px; fill: #fff; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--navy); padding: 44px 0 28px; }
+
+    footer .inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .foot-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 22px;
+    }
+
+    .foot-brand p     { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--yellow); margin-bottom: 6px; }
+    .foot-brand small { font-size: 12px; color: rgba(255,255,255,0.35); line-height: 1.6; display: block; max-width: 240px; }
+
+    .foot-links h4 {
+      font-size: 10px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(255,255,255,0.35); margin-bottom: 14px;
+    }
+
+    .foot-links ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    .foot-links a  { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .foot-links a:hover { color: var(--yellow); }
+
+    .foot-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .foot-bottom p { font-size: 11px; color: rgba(255,255,255,0.25); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .brands-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { height: 240px; }
+      .hero-left { padding: 56px 24px; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .foot-top { flex-direction: column; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .brands-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa-float" href="https://wa.me/919960199586" target="_blank" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </a>
+
+  <!-- NAV -->
+  <nav>
+    <div class="inner">
+      <a class="nav-logo" href="#">
+        Siddh <span>Traders</span>
+        <small>Paint Shop · Goa</small>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#brands">Brands</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <a href="https://wa.me/919960199586" target="_blank" class="nav-wa">
+            <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+            WhatsApp
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <h1 class="hero-title">
+        <span class="accent">Color</span><br>
+        Your<br>
+        <span class="accent2">World</span>
+      </h1>
+      <p class="hero-sub">
+        Interior &amp; exterior paints for homes, shops, and hotels. Authorised dealer for
+        Asian Paints, Dulux, Nerolac &amp; more — with 1000+ shades and expert advice.
+      </p>
+      <div class="hero-btns">
+        <a href="https://maps.app.goo.gl/Y2Y9hkXonb8cPCjL6" target="_blank" class="btn-maps">
+          📍 Get Directions
+        </a>
+        <a href="https://wa.me/919960199586" target="_blank" class="btn-wa">
+          <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="paint-splash splash-1"></div>
+      <div class="paint-splash splash-2"></div>
+      <div class="paint-splash splash-3"></div>
+      <div class="paint-splash splash-4"></div>
+      <div class="hero-stat">
+        <span class="num">1000+</span>
+        <span class="lbl">Shades in Stock</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>Asian Paints</span>
+      <span>Dulux</span>
+      <span>Nerolac</span>
+      <span>Indigo Paints</span>
+      <span>Birla White</span>
+      <span>Birla Opus</span>
+      <span>Free Color Consultation</span>
+      <span>1000+ Shades in Stock</span>
+      <span>Asian Paints</span>
+      <span>Dulux</span>
+      <span>Nerolac</span>
+      <span>Indigo Paints</span>
+      <span>Birla White</span>
+      <span>Birla Opus</span>
+      <span>Free Color Consultation</span>
+      <span>1000+ Shades in Stock</span>
+    </div>
+  </div>
+
+  <!-- BRANDS -->
+  <section id="brands">
+    <div class="container">
+      <p class="section-label reveal">Authorised Dealer</p>
+      <h2 class="section-title reveal">Brands We Stock</h2>
+      <div class="brands-grid reveal">
+
+        <!-- Asian Paints -->
+        <div class="brand-card">
+          <div class="brand-logo-wrap">
+            <img src="asian-paints.png" alt="Asian Paints" />
+          </div>
+          <p class="brand-name">Asian Paints</p>
+          <p class="brand-tag">India's #1 Paint Brand</p>
+        </div>
+
+        <!-- Dulux -->
+        <div class="brand-card">
+          <div class="brand-logo-wrap">
+            <img src="dulux.png" alt="Dulux" />
+          </div>
+          <p class="brand-name">Dulux / AkzoNobel</p>
+          <p class="brand-tag">Premium International Brand</p>
+        </div>
+
+        <!-- Nerolac -->
+        <div class="brand-card">
+          <div class="brand-logo-wrap">
+            <img src="nerolac.png" alt="Nerolac" />
+          </div>
+          <p class="brand-name">Nerolac</p>
+          <p class="brand-tag">Kansai Paint — Healthy Home Paints</p>
+        </div>
+
+        <!-- Indigo Paints -->
+        <div class="brand-card">
+          <div class="brand-logo-wrap">
+            <img src="indigo.png" alt="Indigo Paints" />
+          </div>
+          <p class="brand-name">Indigo Paints</p>
+          <p class="brand-tag">Be Surprised!</p>
+        </div>
+
+        <!-- Birla White -->
+        <div class="brand-card">
+          <div class="brand-logo-wrap" style="background:#0099e6;">
+            <img src="birla-white.png" alt="Birla White" />
+          </div>
+          <p class="brand-name">Birla White</p>
+          <p class="brand-tag">Wall Putty &amp; Primers</p>
+        </div>
+
+        <!-- Birla Opus -->
+        <div class="brand-card">
+          <div class="brand-logo-wrap">
+            <img src="birla-opus.png" alt="Birla Opus" />
+          </div>
+          <p class="brand-name">Birla Opus</p>
+          <p class="brand-tag">Premium Decorative Paints</p>
+        </div>
+
+        <!-- Tools -->
+        <div class="brand-card">
+          <div class="brand-logo-wrap" style="background:#fff3e0;">
+            <span style="font-size:44px;">🖌️</span>
+          </div>
+          <p class="brand-name">Painting Tools</p>
+          <p class="brand-tag">Rollers, Brushes &amp; Accessories</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="container">
+      <p class="section-label reveal">What We Sell</p>
+      <h2 class="section-title reveal">Interior &amp; Exterior Paints</h2>
+      <div class="products-grid reveal">
+        <div class="product-card">
+          <div class="card-thumb ct-1">🏠</div>
+          <div class="card-body">
+            <p class="card-name">Interior Emulsions</p>
+            <p class="card-desc">Smooth, washable &amp; vibrant for living rooms, bedrooms &amp; kitchens.</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="card-thumb ct-2">🌧️</div>
+          <div class="card-body">
+            <p class="card-name">Exterior Paints</p>
+            <p class="card-desc">Weather-resistant &amp; anti-fungal — built to survive Goa's monsoons.</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="card-thumb ct-3">✨</div>
+          <div class="card-body">
+            <p class="card-name">Texture &amp; Designer Finishes</p>
+            <p class="card-desc">Stucco, metallic, sand, and luxury textured wall effects.</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="card-thumb ct-4">🪵</div>
+          <div class="card-body">
+            <p class="card-name">Wood &amp; Metal Coatings</p>
+            <p class="card-desc">Enamel, varnish, and rust-proof coatings for all surfaces.</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="card-thumb ct-5">🧱</div>
+          <div class="card-body">
+            <p class="card-name">Waterproofing Solutions</p>
+            <p class="card-desc">Terrace, bathroom &amp; wall waterproofing for lasting protection.</p>
+          </div>
+        </div>
+        <div class="product-card">
+          <div class="card-thumb ct-6">📦</div>
+          <div class="card-body">
+            <p class="card-name">Primers, Putty &amp; Tools</p>
+            <p class="card-desc">Wall putty, white cement, primers, rollers &amp; brushes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="container">
+      <p class="section-label reveal">Why Choose Us</p>
+      <h2 class="section-title reveal">Trusted by Goa</h2>
+      <div class="why-grid reveal">
+        <div class="why-card">
+          <div class="why-icon">🏆</div>
+          <p class="why-title">Authorised Dealer</p>
+          <p class="why-text">Official dealer for top brands — 100% genuine products, every time.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🎨</div>
+          <p class="why-title">Free Color Matching</p>
+          <p class="why-text">Bring any sample — fabric, tile, or photo — we'll match it with our tinting machine.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">💬</div>
+          <p class="why-title">Expert Advice</p>
+          <p class="why-text">Not sure which paint to use? We'll guide you to the right product for every surface and budget.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📱</div>
+          <p class="why-title">WhatsApp Orders</p>
+          <p class="why-text">Message us on WhatsApp for enquiries, quotes, or to place your order quickly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal">
+          <p class="section-label">Get In Touch</p>
+          <h2 class="contact-title">Visit Siddh<br>Traders</h2>
+          <p style="font-size:13px; color:#777; line-height:1.8; max-width:340px; margin-bottom:28px;">
+            Walk in for free color consultation or WhatsApp us for enquiries, bulk orders, and pricing.
+          </p>
+          <div class="contact-info">
+            <div class="contact-item">
+              <div class="ci-icon ci-red">📍</div>
+              <div>
+                <p class="ci-label">Address</p>
+                <p class="ci-val">Siddh Traders<br><span style="font-weight:400; font-size:13px; color:#555;">Ragtao Plaza, Near Power House<br>Margao, Goa</span></p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon ci-navy">📞</div>
+              <div>
+                <p class="ci-label">Phone</p>
+                <p class="ci-val"><a href="tel:+919960199586">+91 99601 99586</a></p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon ci-wa">💬</div>
+              <div>
+                <p class="ci-label">WhatsApp</p>
+                <p class="ci-val"><a href="https://wa.me/919960199586" target="_blank">Chat with us →</a></p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon ci-yellow">🕐</div>
+              <div>
+                <p class="ci-label">Shop Hours</p>
+                <p class="ci-val">Mon–Sat: 8am – 8pm<br>Sunday: 8am – 1pm</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="map-wrap">
+            <a href="https://maps.app.goo.gl/Y2Y9hkXonb8cPCjL6" target="_blank" style="display:block; position:relative;">
+              <img
+                src="map.png"
+                alt="Siddh Traders Location Map"
+                style="width:100%; height:360px; object-fit:cover; object-position:center; display:block;"
+              />
+              <div style="
+                position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+                background:white; border-radius:8px; padding:10px 18px;
+                font-family:'Poppins',sans-serif; font-size:13px; font-weight:600;
+                color:#0d1b2a; box-shadow:0 4px 20px rgba(0,0,0,0.2);
+                display:flex; align-items:center; gap:8px; white-space:nowrap;
+              ">
+                <span style="font-size:18px;">📍</span> View on Google Maps
+              </div>
+            </a>
+            <a class="map-btn" href="https://maps.app.goo.gl/Y2Y9hkXonb8cPCjL6" target="_blank">
+              📍 Open in Google Maps
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="inner">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <p>Siddh Traders</p>
+          <small>Your trusted paint shop in Goa. Interior &amp; exterior paints, textures, waterproofing &amp; more.</small>
+        </div>
+        <div class="foot-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#brands">Brands</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#why">Why Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="foot-links">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="tel:+919960199586">+91 99601 99586</a></li>
+            <li><a href="https://wa.me/919960199586" target="_blank">WhatsApp Us</a></li>
+            <li><a href="https://maps.app.goo.gl/Y2Y9hkXonb8cPCjL6" target="_blank">Get Directions</a></li>
+          </ul>
+        </div>
+        <div class="foot-links">
+          <h4>Brands</h4>
+          <ul>
+            <li><a href="#">Asian Paints</a></li>
+            <li><a href="#">Dulux</a></li>
+            <li><a href="#">Nerolac</a></li>
+            <li><a href="#">Indigo Paints</a></li>
+            <li><a href="#">Birla White</a></li>
+            <li><a href="#">Birla Opus</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <p>© 2025 Siddh Traders, Goa. All rights reserved.</p>
+        <p>Made with ❤️ in Goa 🌴</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => io.observe(el));
+  </script>
+
+</body>
+</html>
